@@ -21,3 +21,6 @@
 - **exercicio10.html** - Azul com hover, verde sem hover
 - **exercicio11.html** - Tema escuro automático (prefers-color-scheme)
 - **exercicio12.html** - Animações desabilitadas (prefers-reduced-motion)
+
+## Instrução
+  Para visualizar cada exercício é preciso somente clicar no card do exercicio correspondente
