@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 10 - Hover Media Query</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+        }
+        .text-block {
+            padding: 30px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: 1px solid #ddd;
+        }
+        .info {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+        }
+        .css-code {
+            background-color: #f8f9fa;
+            padding: 15px;
+            font-family: monospace;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+        }
+        .hover-info {
+            background-color: #fff3cd;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        /* Estilo padrão - fundo verde para dispositivos que não suportam hover */
+        .text-block {
+            background-color: #4caf50;
+            color: white;
+        }
+        
+        /* Estilo para dispositivos que suportam hover */
+        @media (hover: hover) {
+            .text-block {
+                background-color: #2196f3;
+                color: white;
+                cursor: pointer;
+            }
+            
+            .text-block:hover {
+                background-color: #1976d2;
+            }
+        }
+        
+        /* Estilo para dispositivos que não suportam hover */
+        @media (hover: none) {
+            .text-block {
+                background-color: #4caf50;
+                color: white;
+            }
+            
+            .text-block:active {
+                background-color: #388e3c;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Exercício 10 - Hover Media Query</h1>
+        
+        <div class="hover-info" id="hoverInfo">
+            Suporte a hover: <span id="hoverSupport">Detectando...</span>
+        </div>
+        
+        <div class="info">
+            <h3>Media Query Level 5 - Hover:</h3>
+            <ul>
+                <li>hover: hover - Dispositivos que suportam hover (mouse, trackpad)</li>
+                <li>hover: none - Dispositivos que não suportam hover (touch, teclado)</li>
+                <li>Fundo azul - Para dispositivos com suporte a hover</li>
+                <li>Fundo verde - Para dispositivos sem suporte a hover</li>
+            </ul>
+        </div>
+
+        <div class="text-block">
+            <h2>Bloco de Texto Responsivo</h2>
+            <p>Este bloco muda de cor baseado no suporte a hover do dispositivo.</p>
+        </div>
+
+        <div class="text-block">
+            <h2>Segundo Bloco</h2>
+            <p>Outro exemplo de como a media query hover funciona.</p>
+        </div>
+
+        <div class="css-code">
+@media (hover: hover) {
+    .text-block {
+        background-color: #2196f3;
+        color: white;
+        cursor: pointer;
+    }
+    
+    .text-block:hover {
+        background-color: #1976d2;
+    }
+}
+
+@media (hover: none) {
+    .text-block {
+        background-color: #4caf50;
+        color: white;
+    }
+    
+    .text-block:active {
+        background-color: #388e3c;
+    }
+}
+        </div>
+    </div>
+
+    <script>
+        function detectHoverSupport() {
+            let hoverSupport = 'Desconhecido';
+            
+            if (window.matchMedia('(hover: hover)').matches) {
+                hoverSupport = 'Suportado (Mouse/Trackpad)';
+            } else if (window.matchMedia('(hover: none)').matches) {
+                hoverSupport = 'Não Suportado (Touch/Teclado)';
+            }
+            
+            document.getElementById('hoverSupport').textContent = hoverSupport;
+        }
+        
+        window.matchMedia('(hover: hover)').addEventListener('change', detectHoverSupport);
+        window.matchMedia('(hover: none)').addEventListener('change', detectHoverSupport);
+        
+        detectHoverSupport();
+    </script>
+</body>
+</html>

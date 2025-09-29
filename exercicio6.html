@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 6 - Media Query para Cores</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+            transition: background-color 0.3s ease;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .responsive-paragraph {
+            font-size: 1.2rem;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            transition: color 0.3s ease;
+            background-color: #f8f9fa;
+            border: 2px solid #dee2e6;
+        }
+        .info {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .css-code {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .media-query-info {
+            background-color: #e8f5e8;
+            padding: 15px;
+            border-left: 4px solid #4caf50;
+            margin: 15px 0;
+        }
+        .screen-size-indicator {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(0,0,0,0.8);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            z-index: 1000;
+        }
+        
+        /* Media Query para telas maiores que 800px */
+        @media (min-width: 801px) {
+            .responsive-paragraph {
+                color: #0066cc;
+                background-color: #e3f2fd;
+                border-color: #2196f3;
+            }
+        }
+        
+        /* Media Query para telas menores que 800px */
+        @media (max-width: 800px) {
+            .responsive-paragraph {
+                color: #cc0000;
+                background-color: #ffebee;
+                border-color: #f44336;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="screen-size-indicator" id="screenSize">
+        Largura: <span id="width">-</span>px
+    </div>
+
+    <div class="container">
+        <h1>Exercício 6 - Media Query para Cores</h1>
+        
+        <div class="media-query-info">
+            <strong>Media Queries aplicadas:</strong><br>
+            • @media (min-width: 801px) - Texto AZUL para telas > 800px<br>
+            • @media (max-width: 800px) - Texto VERMELHO para telas ≤ 800px
+        </div>
+
+        <div class="responsive-paragraph">
+            Este parágrafo muda de cor baseado no tamanho da tela!<br>
+            <small>Redimensione a janela para ver a mudança de cor</small>
+        </div>
+
+        <div class="info">
+            <h3>Comportamento das Media Queries:</h3>
+            <ul>
+                <li><strong>Telas > 800px:</strong> Texto azul (#0066cc) com fundo azul claro</li>
+                <li><strong>Telas ≤ 800px:</strong> Texto vermelho (#cc0000) com fundo vermelho claro</li>
+                <li><strong>Transição suave:</strong> Mudança de cor com animação de 0.3s</li>
+                <li><strong>Breakpoint:</strong> 800px é o ponto de mudança</li>
+            </ul>
+        </div>
+
+        <div class="css-code">
+/* Para telas maiores que 800px */
+@media (min-width: 801px) {
+    .responsive-paragraph {
+        color: #0066cc;
+        background-color: #e3f2fd;
+        border-color: #2196f3;
+    }
+}
+
+/* Para telas menores que 800px */
+@media (max-width: 800px) {
+    .responsive-paragraph {
+        color: #cc0000;
+        background-color: #ffebee;
+        border-color: #f44336;
+    }
+}
+        </div>
+
+        <div class="info">
+            <h3>Como Testar:</h3>
+            <ol>
+                <li>Redimensione a janela do navegador</li>
+                <li>Observe o indicador de largura no canto superior direito</li>
+                <li>Quando a largura for > 800px, o texto fica azul</li>
+                <li>Quando a largura for ≤ 800px, o texto fica vermelho</li>
+                <li>Teste em diferentes dispositivos</li>
+            </ol>
+        </div>
+
+        <h2>Conceitos Importantes:</h2>
+        <ul>
+            <li><strong>min-width:</strong> Aplica estilos para telas com largura mínima especificada</li>
+            <li><strong>max-width:</strong> Aplica estilos para telas com largura máxima especificada</li>
+            <li><strong>Breakpoints:</strong> Pontos onde o layout muda (neste caso, 800px)</li>
+            <li><strong>Mobile-first:</strong> Estratégia de design que prioriza dispositivos móveis</li>
+        </ul>
+
+        <p><strong>Resultado:</strong> O parágrafo muda de cor automaticamente baseado no tamanho da tela, 
+        demonstrando como as media queries podem ser usadas para criar experiências visuais 
+        adaptativas em diferentes dispositivos.</p>
+    </div>
+
+    <script>
+        function updateScreenSize() {
+            const width = window.innerWidth;
+            document.getElementById('width').textContent = width;
+        }
+        
+        window.addEventListener('resize', updateScreenSize);
+        updateScreenSize();
+    </script>
+</body>
+</html>

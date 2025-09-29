@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 1 - Meta Viewport Padrão</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+        }
+        h1 {
+            text-align: center;
+        }
+        .info {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+        }
+        .viewport-info {
+            background-color: #e3f2fd;
+            padding: 10px;
+            border-left: 3px solid #2196f3;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Exercício 1 - Meta Viewport Padrão</h1>
+        
+        <div class="viewport-info">
+            <strong>Meta viewport atual:</strong><br>
+            &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+        </div>
+
+        <div class="info">
+            <h3>O que esta configuração faz:</h3>
+            <ul>
+                <li><strong>width=device-width:</strong> Define a largura da viewport como a largura do dispositivo</li>
+                <li><strong>initial-scale=1.0:</strong> Define o zoom inicial como 100% (sem zoom)</li>
+            </ul>
+        </div>
+
+        <h2>Conteúdo de Teste</h2>
+        <p>Esta é uma página de teste para demonstrar o comportamento da tag meta viewport. 
+        O texto deve ser legível em dispositivos móveis sem necessidade de zoom horizontal.</p>
+        
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor 
+        incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud 
+        exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+
+    </div>
+</body>
+</html>

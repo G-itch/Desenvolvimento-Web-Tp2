@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercícios de HTML5 Responsivo - Índice</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .section {
+            margin: 30px 0;
+        }
+        
+        .section-title {
+            color: #007bff;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 5px;
+        }
+        
+        .exercises-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .exercise-card {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 20px;
+            text-decoration: none;
+            color: #333;
+        }
+        
+        .exercise-card:hover {
+            background-color: #e9ecef;
+        }
+        
+        .exercise-number {
+            background-color: #007bff;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-block;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .exercise-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #007bff;
+        }
+        
+        .exercise-description {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .exercises-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Exercícios de HTML5 Responsivo</h1>
+        
+        <div class="section">
+            <h2 class="section-title">Parte 1: Meta Viewport</h2>
+            <div class="exercises-grid">
+                <a href="exercicio1.html" class="exercise-card">
+                    <div class="exercise-number">1</div>
+                    <div class="exercise-title">Meta Viewport Padrão</div>
+                    <div class="exercise-description">
+                        Página HTML simples com meta viewport padrão (initial-scale=1.0) 
+                        para visualização adequada em dispositivos móveis.
+                    </div>
+                    <div class="exercise-tags">
+                        <span class="tag viewport">Viewport</span>
+                        <span class="tag">Mobile</span>
+                    </div>
+                </a>
+                
+                <a href="exercicio2.html" class="exercise-card">
+                    <div class="exercise-number">2</div>
+                    <div class="exercise-title">Meta Viewport com Zoom 1.5</div>
+                    <div class="exercise-description">
+                        Página com meta viewport configurado com initial-scale=1.5, 
+                        analisando como o layout se comporta com zoom aumentado.
+                    </div>
+                    <div class="exercise-tags">
+                        <span class="tag viewport">Viewport</span>
+                        <span class="tag">Zoom</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">Parte 2: Imagens Fluídas</h2>
+            <div class="exercises-grid">
+                <a href="exercicio3.html" class="exercise-card">
+                    <div class="exercise-number">3</div>
+                    <div class="exercise-title">Imagens Fluídas Lado a Lado</div>
+                    <div class="exercise-description">
+                        Três imagens lado a lado com CSS fluido, adaptando-se 
+                        proporcionalmente ao tamanho do container.
+                    </div>
+                    <div class="exercise-tags">
+                        <span class="tag fluid">Fluido</span>
+                        <span class="tag">Flexbox</span>
+                    </div>
+                </a>
+                
+                <a href="exercicio4.html" class="exercise-card">
+                    <div class="exercise-number">4</div>
+                    <div class="exercise-title">Galeria Responsiva</div>
+                    <div class="exercise-description">
+                        Galeria com cinco imagens configuradas para ocupar 100% 
+                        da largura em telas menores que 600px.
+                    </div>
+                    <div class="exercise-tags">
+                        <span class="tag fluid">Fluido</span>
+                        <span class="tag">Grid</span>
+                    </div>
+                </a>
+                
+                <a href="exercicio5.html" class="exercise-card">
+                    <div class="exercise-number">5</div>
+                    <div class="exercise-title">Banner Responsivo</div>
+                    <div class="exercise-description">
+                        Imagem de banner no topo que se ajusta automaticamente 
+                        à largura da tela sem distorção, mantendo a proporção.
+                    </div>
+                    <div class="exercise-tags">
+                        <span class="tag fluid">Fluido</span>
+                        <span class="tag">Banner</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">Parte 3: Media Queries</h2>
+            <div class="exercises-grid">
+                <a href="exercicio6.html" class="exercise-card">
+                    <div class="exercise-number">6</div>
+                    <div class="exercise-title">Media Query para Cores</div>
+                    <div class="exercise-description">
+                        Parágrafo que fica azul em telas maiores que 800px 
+                        e vermelho em telas menores que 800px.
+                    </div>
+                    <div class="exercise-tags">
+                        <span class="tag media-query">Media Query</span>
+                        <span class="tag">Cores</span>
+                    </div>
+                </a>
+                
+                <a href="exercicio7.html" class="exercise-card">
+                    <div class="exercise-number">7</div>
+                    <div class="exercise-title">Layout Responsivo</div>
+                    <div class="exercise-description">
+                        Layout com duas colunas para telas maiores que 1024px 
+                        e uma coluna para telas menores que 1024px.
+                    </div>
+                    <div class="exercise-tags">
+                        <span class="tag media-query">Media Query</span>
+                        <span class="tag">Layout</span>
+                    </div>
+                </a>
+                
+                <a href="exercicio8.html" class="exercise-card">
+                    <div class="exercise-number">8</div>
+                    <div class="exercise-title">Tipografia Responsiva</div>
+                    <div class="exercise-description">
+                        Título com tamanhos diferentes: 48px (>1200px), 
+                        36px (800px-1200px), 24px (<800px).
+                    </div>
+                    <div class="exercise-tags">
+                        <span class="tag media-query">Media Query</span>
+                        <span class="tag">Tipografia</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">Parte 4: Media Query Level 5</h2>
+            <div class="exercises-grid">
+                <a href="exercicio9.html" class="exercise-card">
+                    <div class="exercise-number">9</div>
+                    <div class="exercise-title">Hover com Pointer Fine</div>
+                    <div class="exercise-description">
+                        Botão com efeito hover apenas quando o dispositivo 
+                        suporta interações de ponteiro preciso.
+                    </div>
+                    <div class="exercise-tags">
+                        <span class="tag level5">Level 5</span>
+                        <span class="tag">Pointer</span>
+                    </div>
+                </a>
+                
+                <a href="exercicio10.html" class="exercise-card">
+                    <div class="exercise-number">10</div>
+                    <div class="exercise-title">Hover Media Query</div>
+                    <div class="exercise-description">
+                        Bloco de texto que altera o fundo para azul quando 
+                        suporta hover e verde quando não suporta.
+                    </div>
+                    <div class="exercise-tags">
+                        <span class="tag level5">Level 5</span>
+                        <span class="tag">Hover</span>
+                    </div>
+                </a>
+                
+                <a href="exercicio11.html" class="exercise-card">
+                    <div class="exercise-number">11</div>
+                    <div class="exercise-title">Tema Escuro Automático</div>
+                    <div class="exercise-description">
+                        Layout que usa tema escuro automaticamente quando 
+                        a preferência estiver ativa no sistema.
+                    </div>
+                    <div class="exercise-tags">
+                        <span class="tag level5">Level 5</span>
+                        <span class="tag">Color Scheme</span>
+                    </div>
+                </a>
+                
+                <a href="exercicio12.html" class="exercise-card">
+                    <div class="exercise-number">12</div>
+                    <div class="exercise-title">Reduced Motion</div>
+                    <div class="exercise-description">
+                        Animação que é desativada ou simplificada quando 
+                        o usuário tem a preferência de movimento reduzido.
+                    </div>
+                    <div class="exercise-tags">
+                        <span class="tag level5">Level 5</span>
+                        <span class="tag">Motion</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+        
+    </div>
+</body>
+</html>

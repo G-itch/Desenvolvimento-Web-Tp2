@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 11 - Tema Escuro Automático</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --card-bg: #f8f9fa;
+            --border-color: #dee2e6;
+            --accent-color: #007bff;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: var(--text-color);
+            text-align: center;
+        }
+        
+        .theme-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            margin: 20px 0;
+            border: 1px solid var(--border-color);
+        }
+        
+        .info {
+            background-color: var(--card-bg);
+            padding: 15px;
+            margin: 20px 0;
+            border: 1px solid var(--border-color);
+        }
+        
+        .css-code {
+            background-color: var(--card-bg);
+            padding: 15px;
+            font-family: monospace;
+            margin: 10px 0;
+            border: 1px solid var(--border-color);
+        }
+        
+        .theme-info {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .button {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px;
+        }
+        
+        /* Tema escuro automático baseado na preferência do sistema */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #1a1a1a;
+                --text-color: #e0e0e0;
+                --card-bg: #2d2d2d;
+                --border-color: #404040;
+                --accent-color: #4fc3f7;
+            }
+        }
+        
+        /* Tema claro explícito */
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg-color: #ffffff;
+                --text-color: #333333;
+                --card-bg: #f8f9fa;
+                --border-color: #dee2e6;
+                --accent-color: #007bff;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Exercício 11 - Tema Escuro Automático</h1>
+        
+        <div class="theme-info" id="themeInfo">
+            Tema atual: <span id="currentTheme">Detectando...</span>
+        </div>
+        
+        <div class="info">
+            <h3>Media Query Level 5 - Prefers Color Scheme:</h3>
+            <ul>
+                <li>prefers-color-scheme: dark - Sistema configurado para tema escuro</li>
+                <li>prefers-color-scheme: light - Sistema configurado para tema claro</li>
+                <li>CSS Variables - Usadas para facilitar a mudança de temas</li>
+            </ul>
+        </div>
+
+        <div class="theme-card">
+            <h2>Card de Exemplo</h2>
+            <p>Este card se adapta automaticamente ao tema do sistema. 
+            Se você tiver o tema escuro ativado no seu sistema operacional, 
+            este card ficará com cores escuras. Caso contrário, ficará com cores claras.</p>
+            
+            <button class="button">Botão de Exemplo</button>
+            <button class="button">Outro Botão</button>
+        </div>
+
+        <div class="css-code">
+:root {
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --card-bg: #f8f9fa;
+    --border-color: #dee2e6;
+    --accent-color: #007bff;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: #1a1a1a;
+        --text-color: #e0e0e0;
+        --card-bg: #2d2d2d;
+        --border-color: #404040;
+        --accent-color: #4fc3f7;
+    }
+}
+        </div>
+    </div>
+
+    <script>
+        function detectColorScheme() {
+            let currentTheme = 'Desconhecido';
+            
+            if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                currentTheme = 'Escuro (Dark)';
+            } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+                currentTheme = 'Claro (Light)';
+            } else {
+                currentTheme = 'Não especificado';
+            }
+            
+            document.getElementById('currentTheme').textContent = currentTheme;
+        }
+        
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', detectColorScheme);
+        window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', detectColorScheme);
+        
+        detectColorScheme();
+    </script>
+</body>
+</html>

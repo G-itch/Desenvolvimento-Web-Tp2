@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 8 - Tipografia Responsiva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            transition: font-size 0.3s ease;
+        }
+        .info {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .css-code {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .media-query-info {
+            background-color: #e8f5e8;
+            padding: 15px;
+            border-left: 4px solid #4caf50;
+            margin: 15px 0;
+        }
+        .screen-size-indicator {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(0,0,0,0.8);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            z-index: 1000;
+        }
+        .font-size-indicator {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        /* Media Query para telas acima de 1200px */
+        @media (min-width: 1201px) {
+            h1 {
+                font-size: 48px;
+            }
+        }
+        
+        /* Media Query para telas entre 800px e 1200px */
+        @media (min-width: 801px) and (max-width: 1200px) {
+            h1 {
+                font-size: 36px;
+            }
+        }
+        
+        /* Media Query para telas abaixo de 800px */
+        @media (max-width: 800px) {
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="screen-size-indicator" id="screenSize">
+        Largura: <span id="width">-</span>px | Título: <span id="fontSize">-</span>px
+    </div>
+
+    <div class="container">
+        <h1>Tipografia Responsiva</h1>
+        
+        <div class="font-size-indicator" id="fontSizeIndicator">
+            Tamanho atual do título: <span id="currentFontSize">-</span>px
+        </div>
+        
+        <div class="media-query-info">
+            <strong>Media Queries aplicadas:</strong><br>
+            • @media (min-width: 1201px) - Título 48px para telas > 1200px<br>
+            • @media (min-width: 801px) and (max-width: 1200px) - Título 36px para telas 800px-1200px<br>
+            • @media (max-width: 800px) - Título 24px para telas ≤ 800px
+        </div>
+
+        <div class="info">
+            <h3>Comportamento da Tipografia:</h3>
+            <ul>
+                <li><strong>Telas > 1200px:</strong> Título com 48px (muito grande)</li>
+                <li><strong>Telas 800px-1200px:</strong> Título com 36px (médio)</li>
+                <li><strong>Telas ≤ 800px:</strong> Título com 24px (pequeno)</li>
+                <li><strong>Transição suave:</strong> Mudança de tamanho com animação</li>
+            </ul>
+        </div>
+
+        <div class="css-code">
+/* Para telas acima de 1200px */
+@media (min-width: 1201px) {
+    h1 {
+        font-size: 48px;
+    }
+}
+
+/* Para telas entre 800px e 1200px */
+@media (min-width: 801px) and (max-width: 1200px) {
+    h1 {
+        font-size: 36px;
+    }
+}
+
+/* Para telas abaixo de 800px */
+@media (max-width: 800px) {
+    h1 {
+        font-size: 24px;
+    }
+}
+        </div>
+
+        <div class="info">
+            <h3>Como Testar:</h3>
+            <ol>
+                <li>Redimensione a janela do navegador</li>
+                <li>Observe o indicador de tamanho da fonte no canto superior direito</li>
+                <li>Quando a largura for > 1200px, o título fica com 48px</li>
+                <li>Quando a largura for 800px-1200px, o título fica com 36px</li>
+                <li>Quando a largura for ≤ 800px, o título fica com 24px</li>
+                <li>Teste em diferentes dispositivos</li>
+            </ol>
+        </div>
+
+        <h2>Conceitos de Tipografia Responsiva:</h2>
+        <ul>
+            <li><strong>Escalabilidade:</strong> Tamanhos de fonte que se adaptam ao dispositivo</li>
+            <li><strong>Legibilidade:</strong> Garantir que o texto seja legível em todas as telas</li>
+            <li><strong>Hierarquia visual:</strong> Manter a hierarquia em diferentes tamanhos</li>
+            <li><strong>Breakpoints múltiplos:</strong> Usar vários pontos de quebra para melhor controle</li>
+        </ul>
+
+        <h3>Conteúdo de Exemplo</h3>
+        <p>Este é um exemplo de como criar tipografia responsiva usando media queries. 
+        O título principal se adapta automaticamente ao tamanho da tela, garantindo 
+        uma experiência de leitura otimizada em todos os dispositivos.</p>
+
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor 
+        incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud 
+        exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+
+        <p><strong>Resultado:</strong> A tipografia se adapta automaticamente ao tamanho da tela, 
+        proporcionando tamanhos de fonte apropriados para cada dispositivo. Em telas grandes, 
+        o texto pode ser maior para melhor legibilidade, enquanto em telas pequenas, 
+        o texto é menor para caber adequadamente no espaço disponível.</p>
+    </div>
+
+    <script>
+        function updateScreenInfo() {
+            const width = window.innerWidth;
+            let fontSize;
+            
+            if (width > 1200) {
+                fontSize = '48px';
+            } else if (width >= 801 && width <= 1200) {
+                fontSize = '36px';
+            } else {
+                fontSize = '24px';
+            }
+            
+            document.getElementById('width').textContent = width;
+            document.getElementById('fontSize').textContent = fontSize;
+            document.getElementById('currentFontSize').textContent = fontSize;
+        }
+        
+        window.addEventListener('resize', updateScreenInfo);
+        updateScreenInfo();
+    </script>
+</body>
+</html>

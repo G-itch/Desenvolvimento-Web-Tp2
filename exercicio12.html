@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 12 - Reduced Motion</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+        }
+        .animation-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 40px 0;
+            padding: 40px;
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            min-height: 200px;
+        }
+        .animated-square {
+            width: 60px;
+            height: 60px;
+            background: #007bff;
+            position: relative;
+            animation: moveSquare 3s ease-in-out infinite;
+        }
+        .animated-circle {
+            width: 60px;
+            height: 60px;
+            background: #28a745;
+            border-radius: 50%;
+            position: relative;
+            animation: rotateCircle 2s linear infinite;
+        }
+        .animated-triangle {
+            width: 0;
+            height: 0;
+            border-left: 30px solid transparent;
+            border-right: 30px solid transparent;
+            border-bottom: 60px solid #dc3545;
+            position: relative;
+            animation: bounceTriangle 2.5s ease-in-out infinite;
+        }
+        .info {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+        }
+        .css-code {
+            background-color: #f8f9fa;
+            padding: 15px;
+            font-family: monospace;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+        }
+        .motion-info {
+            background-color: #fff3cd;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+        .control-panel {
+            background-color: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        .button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            margin: 5px;
+            cursor: pointer;
+        }
+        
+        /* Animações normais */
+        @keyframes moveSquare {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(100px); }
+        }
+        
+        @keyframes rotateCircle {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes bounceTriangle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-50px); }
+        }
+        
+        /* Desabilitar animações quando o usuário prefere movimento reduzido */
+        @media (prefers-reduced-motion: reduce) {
+            .animated-square,
+            .animated-circle,
+            .animated-triangle {
+                animation: none;
+                transform: none;
+            }
+        }
+        
+        /* Animações simplificadas para movimento reduzido */
+        @media (prefers-reduced-motion: reduce) {
+            .animated-square {
+                animation: fadeInOut 4s ease-in-out infinite;
+            }
+            
+            .animated-circle {
+                animation: fadeInOut 4s ease-in-out infinite 1s;
+            }
+            
+            .animated-triangle {
+                animation: fadeInOut 4s ease-in-out infinite 2s;
+            }
+        }
+        
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Exercício 12 - Reduced Motion</h1>
+        
+        <div class="motion-info" id="motionInfo">
+            Preferência de movimento: <span id="motionPreference">Detectando...</span>
+        </div>
+        
+        <div class="info">
+            <h3>Media Query Level 5 - Prefers Reduced Motion:</h3>
+            <ul>
+                <li>prefers-reduced-motion: reduce - Usuário prefere movimento reduzido</li>
+                <li>prefers-reduced-motion: no-preference - Usuário não especificou preferência</li>
+                <li>Acessibilidade - Importante para usuários com vertigem, epilepsia, etc.</li>
+            </ul>
+        </div>
+
+        <div class="animation-container">
+            <div class="animated-square"></div>
+            <div class="animated-circle"></div>
+            <div class="animated-triangle"></div>
+        </div>
+
+        <div class="control-panel">
+            <h3>Controles de Animação</h3>
+            <button class="button" onclick="toggleAnimations()">Alternar Animações</button>
+            <button class="button" onclick="resetAnimations()">Resetar</button>
+        </div>
+
+        <div class="css-code">
+@keyframes moveSquare {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(100px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animated-square,
+    .animated-circle,
+    .animated-triangle {
+        animation: none;
+        transform: none;
+    }
+}
+        </div>
+    </div>
+
+    <script>
+        let animationsEnabled = true;
+        
+        function detectMotionPreference() {
+            let motionPreference = 'Desconhecido';
+            
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                motionPreference = 'Reduzido (Reduce)';
+            } else if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+                motionPreference = 'Normal (No Preference)';
+            }
+            
+            document.getElementById('motionPreference').textContent = motionPreference;
+        }
+        
+        function toggleAnimations() {
+            const elements = document.querySelectorAll('.animated-square, .animated-circle, .animated-triangle');
+            
+            if (animationsEnabled) {
+                elements.forEach(el => {
+                    el.style.animation = 'none';
+                });
+                animationsEnabled = false;
+            } else {
+                elements.forEach(el => {
+                    el.style.animation = '';
+                });
+                animationsEnabled = true;
+            }
+        }
+        
+        function resetAnimations() {
+            const elements = document.querySelectorAll('.animated-square, .animated-circle, .animated-triangle');
+            elements.forEach(el => {
+                el.style.animation = '';
+            });
+            animationsEnabled = true;
+        }
+        
+        window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', detectMotionPreference);
+        window.matchMedia('(prefers-reduced-motion: no-preference)').addEventListener('change', detectMotionPreference);
+        
+        detectMotionPreference();
+    </script>
+</body>
+</html>

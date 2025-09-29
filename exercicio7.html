@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 7 - Layout Responsivo com Media Queries</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .layout-container {
+            display: flex;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .column {
+            flex: 1;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .column-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .column-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        .info {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .css-code {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .media-query-info {
+            background-color: #e8f5e8;
+            padding: 15px;
+            border-left: 4px solid #4caf50;
+            margin: 15px 0;
+        }
+        .screen-size-indicator {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(0,0,0,0.8);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            z-index: 1000;
+        }
+        
+        /* Media Query para telas maiores que 1024px - Duas colunas */
+        @media (min-width: 1025px) {
+            .layout-container {
+                display: flex;
+                flex-direction: row;
+            }
+            .column {
+                flex: 1;
+            }
+        }
+        
+        /* Media Query para telas menores que 1024px - Uma coluna */
+        @media (max-width: 1024px) {
+            .layout-container {
+                display: flex;
+                flex-direction: column;
+            }
+            .column {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="screen-size-indicator" id="screenSize">
+        Largura: <span id="width">-</span>px | Layout: <span id="layout">-</span>
+    </div>
+
+    <div class="container">
+        <h1>Exercício 7 - Layout Responsivo com Media Queries</h1>
+        
+        <div class="media-query-info">
+            <strong>Media Queries aplicadas:</strong><br>
+            • @media (min-width: 1025px) - DUAS COLUNAS lado a lado<br>
+            • @media (max-width: 1024px) - UMA COLUNA empilhada
+        </div>
+
+        <div class="layout-container">
+            <div class="column column-1">
+                <h2>Coluna 1</h2>
+                <p>Esta é a primeira coluna do layout. Em telas maiores que 1024px, 
+                ela fica ao lado da segunda coluna. Em telas menores, ela fica 
+                empilhada verticalmente.</p>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+                Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <ul>
+                    <li>Item 1 da coluna 1</li>
+                    <li>Item 2 da coluna 1</li>
+                    <li>Item 3 da coluna 1</li>
+                </ul>
+            </div>
+            
+            <div class="column column-2">
+                <h2>Coluna 2</h2>
+                <p>Esta é a segunda coluna do layout. Ela se comporta de forma 
+                responsiva, adaptando-se ao tamanho da tela junto com a primeira coluna.</p>
+                <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco 
+                laboris nisi ut aliquip ex ea commodo consequat.</p>
+                <ul>
+                    <li>Item 1 da coluna 2</li>
+                    <li>Item 2 da coluna 2</li>
+                    <li>Item 3 da coluna 2</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="info">
+            <h3>Comportamento do Layout:</h3>
+            <ul>
+                <li><strong>Telas > 1024px:</strong> Duas colunas lado a lado (flex-direction: row)</li>
+                <li><strong>Telas ≤ 1024px:</strong> Uma coluna empilhada (flex-direction: column)</li>
+                <li><strong>Flexbox:</strong> Usado para criar layout flexível</li>
+                <li><strong>Gap:</strong> Espaçamento consistente entre elementos</li>
+            </ul>
+        </div>
+
+        <div class="css-code">
+/* Para telas maiores que 1024px - Duas colunas */
+@media (min-width: 1025px) {
+    .layout-container {
+        display: flex;
+        flex-direction: row;
+    }
+    .column {
+        flex: 1;
+    }
+}
+
+/* Para telas menores que 1024px - Uma coluna */
+@media (max-width: 1024px) {
+    .layout-container {
+        display: flex;
+        flex-direction: column;
+    }
+    .column {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+}
+        </div>
+
+        <div class="info">
+            <h3>Como Testar:</h3>
+            <ol>
+                <li>Redimensione a janela do navegador</li>
+                <li>Observe o indicador de layout no canto superior direito</li>
+                <li>Quando a largura for > 1024px, as colunas ficam lado a lado</li>
+                <li>Quando a largura for ≤ 1024px, as colunas ficam empilhadas</li>
+                <li>Teste em diferentes dispositivos (desktop, tablet, mobile)</li>
+            </ol>
+        </div>
+
+        <h2>Conceitos de Layout Responsivo:</h2>
+        <ul>
+            <li><strong>Flexbox:</strong> Sistema de layout flexível para organizar elementos</li>
+            <li><strong>flex-direction:</strong> Controla a direção dos elementos (row/column)</li>
+            <li><strong>Breakpoints:</strong> Pontos onde o layout muda (1024px neste caso)</li>
+            <li><strong>Mobile-first:</strong> Estratégia que prioriza dispositivos móveis</li>
+        </ul>
+
+        <p><strong>Resultado:</strong> O layout se adapta automaticamente ao tamanho da tela, 
+        mostrando duas colunas lado a lado em telas grandes e uma coluna empilhada 
+        em telas menores, proporcionando uma experiência otimizada para cada dispositivo.</p>
+    </div>
+
+    <script>
+        function updateScreenInfo() {
+            const width = window.innerWidth;
+            const layout = width > 1024 ? 'Duas Colunas' : 'Uma Coluna';
+            
+            document.getElementById('width').textContent = width;
+            document.getElementById('layout').textContent = layout;
+        }
+        
+        window.addEventListener('resize', updateScreenInfo);
+        updateScreenInfo();
+    </script>
+</body>
+</html>
